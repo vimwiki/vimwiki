@@ -4044,7 +4044,8 @@ This is somewhat experimental, and will probably be refined over time.
 2026.12.27~
 
 Fixed:~
-    * Issue #1447: Parse Markdown links with backslashes in their descriptions.
+    * PR #1496 / issue #1447: Parse Markdown links with backslashes in their
+      descriptions.
 
 
 2026.04.08~
