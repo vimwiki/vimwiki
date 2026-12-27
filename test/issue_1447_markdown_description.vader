@@ -1,0 +1,27 @@
+Execute (Extract Markdown links with escaped description characters):
+  let rx_url = vimwiki#vars#get_syntaxlocal('rxWeblink1MatchUrl', 'markdown')
+  let rx_descr = vimwiki#vars#get_syntaxlocal('rxWeblink1MatchDescr', 'markdown')
+  let cases = [
+        \ ['[Unicode: class \p{...}](https://example.test/regexp)', 'Unicode: class \p{...}', 'https://example.test/regexp'],
+        \ ['[escaped \]](https://example.test/bracket)', 'escaped \]', 'https://example.test/bracket'],
+        \ ['[escaped \\](https://example.test/slash)', 'escaped \\', 'https://example.test/slash'],
+        \ ['[plain](https://example.test/plain)', 'plain', 'https://example.test/plain'],
+        \ ]
+  for [link, descr, url] in cases
+    AssertEqual url, matchstr(link, rx_url)
+    AssertEqual descr, matchstr(link, rx_descr)
+  endfor
+
+Execute (Follow the complete Markdown link when cursor is on its description):
+  function! VimwikiLinkHandler(link) abort
+    let g:captured_link = a:link
+    return 1
+  endfunction
+  VimwikiIndex 2
+  call setline(1, '[Unicode: class \p{...}](https://example.test/regexp)')
+  call cursor(1, 3)
+  let g:captured_link = ''
+  call vimwiki#base#follow_link('nosplit')
+  AssertEqual 'https://example.test/regexp', g:captured_link
+  delfunction VimwikiLinkHandler
+  unlet g:captured_link

@@ -1254,7 +1254,7 @@ function! s:populate_extra_markdown_vars() abort
         \ mkd_syntax.rxWeblink1Separator. '__LinkUrl__'. rxWeblink1Ext.
         \ '#__LinkAnchor__'. mkd_syntax.rxWeblink1Suffix
 
-  let valid_chars = '[^\\\]]'
+  let valid_chars = '\%(\\.\|[^\\\]]\)'
   " spaces and '\' must be allowed for filename and escaped chars
   let valid_chars_url = '[^[:cntrl:]]'
 
