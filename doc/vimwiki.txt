@@ -4021,6 +4021,7 @@ Contributors and their Github usernames in roughly chronological order:
     - Alex Claman (@claman)
     - @qadzek
     - Nathan Giard (@giardn)
+    - @jayantkjais
 
 
 ==============================================================================
@@ -4038,6 +4039,13 @@ are accepted, they will merge directly to dev, which is now the main branch.
 master is retained as a legacy mirror of the dev branch.
 
 This is somewhat experimental, and will probably be refined over time.
+
+
+2026.12.27~
+
+Fixed:~
+    * PR #1496 / issue #1447: Parse Markdown links with backslashes in their
+      descriptions.
 
 
 2026.04.08~
